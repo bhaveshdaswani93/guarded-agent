@@ -1,0 +1,24 @@
+{
+  "name": "guarded-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An agentic loop with a guard that checks each action before the tool runs.",
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "claude": "tsx --env-file=.env src/claude.ts",
+    "test": "tsx --test src/guard.test.ts",
+    "typecheck": "tsc"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
