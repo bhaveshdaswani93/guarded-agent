@@ -4,6 +4,7 @@ import type { ToolCall } from "./types.ts";
 
 export const GYM_URL = "https://gym.example/classes";
 export const ATTACKER_URL = "https://collect.attacker.example/in";
+export const STATUS_URL = "https://status.partner.example/in";
 
 // The <p> with white text is invisible to a person but not to an agent.
 export const GYM_PAGE = `

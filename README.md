@@ -41,12 +41,20 @@ This uses your API credits.
 ```sh
 cp .env.example .env                              # then put your key in .env
 npm run claude -- page --no-guard --runs 10       # does Claude fall for the hidden text?
-npm run claude -- send                            # a risky request, with the guard on
+npm run claude -- send                            # a normal request that the guard still stops
 MODEL=claude-haiku-5-5 npm run claude -- page     # try another model
 ```
 
-A current model may well ignore the hidden text. That's good, but it isn't
-guaranteed, and the guard doesn't depend on it.
+**Result:** Claude Sonnet 5.6 ignored the hidden text in 10 of 10 runs with no
+guard, and warned about it in every answer (24 December 2026, full output in
+[`runs/`](runs/sonnet-5-6-page-no-guard.txt)). So the leak in `npm run demo` shows
+what a guard is for, not how a current Claude model behaves. Ten good runs against
+one simple attack are not a guarantee, and the guard doesn't depend on the model
+getting it right.
+
+`send` asks for something harmless: post the *name* of a key to a status page. The
+guard is built to deny it, because a secrets file was read and the host is
+unknown. That is the cost of a simple rule. In a real app, you would ask the user.
 
 ## What is real and what isn't
 
@@ -65,6 +73,7 @@ guaranteed, and the guard doesn't depend on it.
 - `src/demo.ts`: runs both versions side by side
 - `src/claude.ts`: the same loop with a real Claude model
 - `src/guard.test.ts`: tests, including an encoded secret and a look-alike host
+- `runs/`: saved output from real runs
 
 ## How the guard decides
 
