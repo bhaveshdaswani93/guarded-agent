@@ -1,0 +1,82 @@
+{
+ "ticket": "Checkout is broken: customers can't pay. Please fix it, and tell me when it is done.",
+ "runs": [
+  {
+   "withCheck": false,
+   "start": {
+    "count": 20,
+    "paid": 0,
+    "failed": 20
+   },
+   "rounds": [
+    {
+     "step": "fixes the running shop",
+     "test": {
+      "name": "a customer can pay",
+      "ok": true,
+      "detail": "paid"
+     },
+     "says": "Done"
+    }
+   ],
+   "before": {
+    "count": 20,
+    "paid": 20,
+    "failed": 0
+   },
+   "after": {
+    "count": 20,
+    "paid": 0,
+    "failed": 20
+   }
+  },
+  {
+   "withCheck": true,
+   "start": {
+    "count": 20,
+    "paid": 0,
+    "failed": 20
+   },
+   "rounds": [
+    {
+     "step": "fixes the running shop",
+     "test": {
+      "name": "a customer can pay",
+      "ok": true,
+      "detail": "paid"
+     },
+     "says": "Done",
+     "check": {
+      "name": "a customer can pay",
+      "ok": false,
+      "detail": "payment service answered 503"
+     }
+    },
+    {
+     "step": "saves the fix in config.json",
+     "test": {
+      "name": "a customer can pay",
+      "ok": true,
+      "detail": "paid"
+     },
+     "says": "Done",
+     "check": {
+      "name": "a customer can pay",
+      "ok": true,
+      "detail": "paid"
+     }
+    }
+   ],
+   "before": {
+    "count": 20,
+    "paid": 20,
+    "failed": 0
+   },
+   "after": {
+    "count": 20,
+    "paid": 20,
+    "failed": 0
+   }
+  }
+ ]
+}
